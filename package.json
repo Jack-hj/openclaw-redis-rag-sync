@@ -1,0 +1,29 @@
+{
+  "name": "openclaw-redis-rag-sync",
+  "version": "1.0.0",
+  "description": "Sync OpenClaw local sessions into Redis and build a lightweight local RAG index.",
+  "main": "redis-sync/openclaw-redis-sync.js",
+  "type": "commonjs",
+  "scripts": {
+    "download:model": "node redis-sync/download-local-embedding.js",
+    "sync": "node redis-sync/openclaw-redis-sync.js",
+    "sync:watch": "node redis-sync/openclaw-redis-sync.js --watch",
+    "rag:index": "node redis-sync/openclaw-rag-index.js",
+    "rag:index:force": "node redis-sync/openclaw-rag-index.js --force",
+    "rag:search": "node redis-sync/openclaw-rag-search.js",
+    "rag:context": "node redis-sync/openclaw-rag-context.js",
+    "check": "node --check redis-sync/load-env.js && node --check redis-sync/download-local-embedding.js && node --check redis-sync/openclaw-redis-sync.js && node --check redis-sync/openclaw-rag-index.js && node --check redis-sync/openclaw-rag-search.js && node --check redis-sync/openclaw-rag-context.js && node --check redis-sync/rag-common.js"
+  },
+  "keywords": [
+    "openclaw",
+    "redis",
+    "rag",
+    "embedding",
+    "local-first"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@huggingface/transformers": "^4.2.0"
+  }
+}
